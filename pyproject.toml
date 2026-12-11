@@ -7,7 +7,10 @@ authors = [
     { name = "Michael", email = "285061973+MichaelWeiss1337@users.noreply.github.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "fastapi>=0.167.0",
+    "uvicorn[standard]>=0.56.0",
+]
 
 [project.scripts]
 rag-for-meds = "rag_for_meds:main"
