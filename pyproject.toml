@@ -15,3 +15,31 @@ rag-for-meds = "rag_for_meds:main"
 [build-system]
 requires = ["uv_build>=0.13.14,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "C4", "RUF", "ASYNC", "PT", "FAST"]
+
+
+[tool.pytest]
+strict = true
+addopts = [
+    "-ra",
+    "--import-mode=importlib"
+]
+testpaths = [
+    "tests"
+]
