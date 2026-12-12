@@ -1,13 +1,11 @@
-from collections.abc import Generator
-
 import pytest
 from pydantic import ValidationError
 
-from rag_for_meds.config import Settings, get_settings
+from rag_for_meds.config import Settings
 
 
 @pytest.fixture(autouse=True)
-def set_valid_env(monkeypatch: pytest.MonkeyPatch) -> Generator[None]:
+def valid_env(monkeypatch: pytest.MonkeyPatch) -> None:
     # database
     monkeypatch.setenv("RAGAPP_DB_HOST", "testhost")
     monkeypatch.setenv("RAGAPP_DB_PORT", "4242")  # note that environment variables are always strings
@@ -16,9 +14,6 @@ def set_valid_env(monkeypatch: pytest.MonkeyPatch) -> Generator[None]:
     monkeypatch.setenv("RAGAPP_DB_PASSWORD", "uncrackable")
     # logging
     monkeypatch.setenv("RAGAPP_LOG_LEVEL", "WARNING")
-
-    yield
-    get_settings.cache_clear()
 
 
 def test_password_not_in_plaintext(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -80,12 +75,3 @@ def test_log_level_info_as_default_if_not_in_env(monkeypatch: pytest.MonkeyPatch
     testSettings = Settings(_env_file=None)
 
     assert testSettings.log_level == "INFO"
-
-
-def test_settings_singleton() -> None:
-    get_settings.cache_clear()
-
-    settings_1 = get_settings()
-    settings_2 = get_settings()
-
-    assert settings_1 is settings_2

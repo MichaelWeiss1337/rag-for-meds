@@ -1,4 +1,3 @@
-from functools import cache
 from typing import Literal
 
 from pydantic import Field, SecretStr
@@ -29,6 +28,5 @@ class Settings(BaseSettings):
     )
 
 
-@cache
-def get_settings() -> Settings:
+def load_settings() -> Settings:
     return Settings()
