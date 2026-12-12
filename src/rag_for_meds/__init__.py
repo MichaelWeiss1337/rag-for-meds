@@ -1,2 +1,3 @@
-def main() -> None:
-    print("Hello from rag-for-meds!")
+from importlib.metadata import version
+
+__version__ = version("rag-for-meds")
