@@ -26,4 +26,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 def setup_logging(settings: Settings) -> None:
     logging.basicConfig(
         level=settings.log_level,
+        force=True,
     )
