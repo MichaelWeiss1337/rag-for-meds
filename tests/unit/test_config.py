@@ -21,7 +21,7 @@ def test_password_not_in_plaintext(monkeypatch: pytest.MonkeyPatch) -> None:
     password = "uncrackable"
     monkeypatch.setenv("RAGAPP_DB_PASSWORD", password)
 
-    test_settings: Settings = Settings(_env_file=None)
+    test_settings = Settings(_env_file=None)
 
     # general tests
     assert test_settings.db_host == "testhost"
@@ -63,15 +63,15 @@ def test_missing_mandatory_parameters(
 
 def test_missing_database_port_defaults_to_postgres_default(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("RAGAPP_DB_PORT", raising=False)
-    testSettings = Settings(_env_file=None)
+    test_settings = Settings(_env_file=None)
 
     port_default = 5432
-    assert testSettings.db_port == port_default
+    assert test_settings.db_port == port_default
 
 
 def test_log_level_info_as_default_if_not_in_env(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("RAGAPP_LOG_LEVEL", raising=False)
 
-    testSettings = Settings(_env_file=None)
+    test_settings = Settings(_env_file=None)
 
-    assert testSettings.log_level == "INFO"
+    assert test_settings.log_level == "INFO"
