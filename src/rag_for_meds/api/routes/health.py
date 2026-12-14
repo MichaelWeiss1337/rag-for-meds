@@ -1,16 +1,10 @@
-from enum import StrEnum
-
 from fastapi import APIRouter
 from pydantic import BaseModel
 
 from rag_for_meds import __version__
+from rag_for_meds.api.schemas.health_status import HealthStatus
 
 router = APIRouter(tags=["health"])
-
-
-class HealthStatus(StrEnum):
-    OK = "ok"
-    ERROR = "error"
 
 
 class HealthResponse(BaseModel):
