@@ -1,6 +1,6 @@
 # ADR-0004: Data access layer
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-14
 
 ## Context
