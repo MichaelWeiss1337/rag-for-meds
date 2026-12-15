@@ -1,0 +1,11 @@
+# Exclude everything by default
+*
+
+# Allow only what the image build needs
+!pyproject.toml
+!uv.lock
+!README.md
+!src/
+
+# Never ship bytecode caches from the host
+**/__pycache__
