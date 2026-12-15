@@ -16,7 +16,10 @@ class HealthResponse(BaseModel):
     checks: dict[str, HealthStatus]
 
 
-@router.get("/health")
+@router.get(
+    "/health",
+    responses={503: {"model": HealthResponse, "description": "A dependency is unavailable"}},
+)
 async def health(
     response: Response,
     database: Annotated[HealthStatus, Depends(check_database)],
