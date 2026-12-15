@@ -27,6 +27,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(
         title="RAG for medicine",
         version=__version__,
+        lifespan=lifespan,
     )
 
     app.state.settings = settings
