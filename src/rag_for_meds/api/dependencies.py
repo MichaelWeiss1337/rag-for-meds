@@ -29,7 +29,6 @@ async def check_database(request: Request) -> HealthStatus:
 
     Returns:
         ``HealthStatus.OK`` if the query succeeds, ``HealthStatus.ERROR`` otherwise.
-    Returns
     """
 
     engine = getattr(request.app.state, "engine", None)

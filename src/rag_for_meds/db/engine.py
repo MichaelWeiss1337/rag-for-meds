@@ -4,7 +4,7 @@ from rag_for_meds.config import Settings
 
 
 def build_database_url(settings: Settings) -> URL:
-    """Create the database URL with username, passwort, host, etc."""
+    """Create the database URL with username, password, host, etc."""
 
     return URL.create(
         drivername="postgresql+psycopg",
