@@ -1,5 +1,5 @@
 # --- build stage ---
-FROM python:3.14.6-slim-trixie AS builder
+FROM python:3.14.10-slim-trixie AS builder
 COPY --from=ghcr.io/astral-sh/uv:0.13.14 /uv /bin/uv
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
@@ -16,7 +16,7 @@ COPY README.md LICENSE ./
 RUN uv sync --locked --no-dev --no-editable
 
 # --- runtime stage ---
-FROM python:3.14.6-slim-trixie
+FROM python:3.14.10-slim-trixie
 
 # create and switch to non-root user
 RUN groupadd --system --gid 10001 app \
