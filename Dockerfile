@@ -12,7 +12,7 @@ RUN uv sync --locked --no-dev --no-install-project
 
 # 2) copy and install actual project
 COPY src ./src
-COPY README.md ./
+COPY README.md LICENSE ./
 RUN uv sync --locked --no-dev --no-editable
 
 # --- runtime stage ---
