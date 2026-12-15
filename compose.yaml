@@ -13,5 +13,15 @@ services:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       retries: 10
+  api:
+    build: .
+    env_file: .env
+    environment:
+      RAGAPP_DB_HOST: db
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
 volumes:
   pgdata:
