@@ -6,6 +6,8 @@ readme = "README.md"
 authors = [
     { name = "Michael", email = "285061973+MichaelWeiss1337@users.noreply.github.com" }
 ]
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.14"
 dependencies = [
     "fastapi>=0.167.0",
