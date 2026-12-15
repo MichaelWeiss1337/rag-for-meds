@@ -108,4 +108,4 @@ docs/adr/     architecture decision records
 
 ## License
 
-Code licensed under the MIT License, see LICENSE. The openFDA data is subject to its own terms (see Data source).
+Code licensed under the MIT License, see [LICENSE](LICENSE). The openFDA data is subject to its own terms (see Data source).
