@@ -14,5 +14,8 @@ wheels/
 .env.*
 !.env.example
 
+# Jupyter
+.ipynb_checkpoints/
+
 # Virtual environments
 .venv
